@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Age Reality Calculator | Exact Age, Heartbeats & Life Milestones</title>
+    <meta name="title" content="Age Reality Calculator | Exact Age, Heartbeats & Life Milestones">
+    <meta name="description" content="Discover your exact age in live seconds, days, and heartbeats. Calculate your zodiac sign, time spent sleeping, life completion percentage, and more.">
+    <meta name="keywords" content="age calculator, exact age, life stats, heartbeat calculator, life progress, date of birth calculator">
+    <meta name="author" content="Your Name/Brand">
+    <meta name="theme-color" content="#0f172a">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com/">
+    <meta property="og:title" content="Age Reality Calculator | Exact Age in Seconds & Stats">
+    <meta property="og:description" content="Discover your life in days, hours, heartbeats, and milestones. Calculate your exact life stats now!">
+    <meta property="og:image" content="https://yourwebsite.com/preview-image.jpg"> <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://yourwebsite.com/">
+    <meta property="twitter:title" content="Age Reality Calculator | Exact Age in Seconds & Stats">
+    <meta property="twitter:description" content="Discover your life in days, hours, heartbeats, and milestones. Calculate your exact life stats now!">
+    <meta property="twitter:image" content="https://yourwebsite.com/preview-image.jpg"> <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏳</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏳</text></svg>">
+
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-light: #1e1b4b;
+            --primary: #8b5cf6;
+            --primary-hover: #a78bfa;
+            --accent: #ec4899;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-dark), var(--bg-light));
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.8s ease forwards; opacity: 0; }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(20px); } }
+
+        h1, h2, h3 { font-weight: 700; }
+        .text-gradient {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header, main, footer {
+            width: 100%;
+            max-width: 900px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        #hero { margin-top: 5vh; margin-bottom: 2rem; }
+        #hero h1 { font-size: 3rem; margin-bottom: 1rem; line-height: 1.2; }
+        #hero p { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem; padding: 0 10px; }
+
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+            width: 100%; /* Default to full width for better mobile tap targets */
+            max-width: 300px; /* But keep it reasonable on desktop */
+            margin: 0 auto;
+            display: block;
+        }
+        button#calc-btn { max-width: 100%; } /* Calc button takes full width of container */
+        
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+        }
+        button:active:not(:disabled) { transform: translateY(0); }
+        button:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            box-shadow: none;
+            max-width: 350px;
+        }
+        .btn-outline:hover:not(:disabled) { background: rgba(139, 92, 246, 0.1); }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        .input-group { margin-bottom: 1.5rem; text-align: left; }
+        .input-group label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+        
+        .dob-dropdowns { display: flex; gap: 15px; width: 100%; }
+        .dob-dropdowns select, .input-group input {
+            flex: 1;
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            width: 100%;
+        }
+        .dob-dropdowns select option { background: var(--bg-dark); color: white; }
+        .dob-dropdowns select:focus, .input-group input:focus { 
+            border-color: var(--primary); 
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.2); 
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .stat-box {
+            background: rgba(0,0,0,0.2);
+            padding: 1.5rem 1rem;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            transition: transform 0.3s ease, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            word-wrap: break-word;
+        }
+        .stat-box:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.2); }
+        .stat-val { font-size: 1.6rem; font-weight: bold; color: var(--primary); margin-bottom: 0.5rem; line-height: 1.1; word-break: break-word; }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem 1rem !important;
+        }
+        .progress-ring { width: 140px; height: 140px; transform: rotate(-90deg); }
+        .progress-ring circle {
+            fill: transparent;
+            stroke-width: 10;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1.5s ease-out;
+        }
+        .progress-bg { stroke: rgba(255,255,255,0.05); }
+        .progress-bar { stroke: var(--accent); stroke-dasharray: 440; stroke-dashoffset: 440; }
+        .progress-text { position: absolute; font-size: 1.5rem; font-weight: bold; top: 50%; left: 50%; transform: translate(-50%, -65%); }
+        .progress-sub { position: absolute; font-size: 0.75rem; color: var(--text-muted); top: 50%; left: 50%; transform: translate(-50%, 40%); }
+
+        .extra-stats { background: rgba(16, 185, 129, 0.05); border-color: rgba(16, 185, 129, 0.2); }
+        .extra-stats .stat-val { color: var(--success); }
+        
+        .zodiac-box { background: rgba(245, 158, 11, 0.05); border-color: rgba(245, 158, 11, 0.2); }
+        .zodiac-box .stat-val { color: var(--warning); font-size: 1.4rem; }
+
+        footer { margin-top: auto; padding: 2rem 1rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+
+        /* ======== MOBILE RESPONSIVE FIXES ======== */
+        @media (max-width: 768px) {
+            header, main, footer { padding: 1rem; }
+            #hero { margin-top: 3vh; }
+            #hero h1 { font-size: 2.2rem; }
+            #hero p { font-size: 1rem; }
+            
+            .card { padding: 1.5rem 1rem; border-radius: 16px; }
+            
+            .dob-dropdowns { flex-direction: column; gap: 10px; } 
+            
+            .results-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .highlight-grid { grid-template-columns: 1fr; gap: 15px; } /* Stack highlights vertically */
+            
+            .stat-box { padding: 1.2rem 0.5rem; }
+            .stat-val { font-size: 1.3rem; }
+            .stat-label { font-size: 0.7rem; }
+            
+            .zodiac-box .stat-val, .extra-stats .stat-val { font-size: 1.3rem; }
+            .highlight-grid .stat-val { font-size: 1.5rem !important; } /* Slightly bigger for highlight boxes */
+            
+            .btn-outline { font-size: 0.95rem; padding: 1rem; }
+        }
+
+        @media (max-width: 360px) {
+            #hero h1 { font-size: 1.8rem; }
+            .stat-val { font-size: 1.1rem; }
+            .highlight-grid .stat-val { font-size: 1.3rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="hero" class="fade-in">
+        <h1>Your Age Is <span class="text-gradient">More Than Just a Number.</span></h1>
+        <p>Discover your life in days, hours, heartbeats, and unique reality milestones.</p>
+        <button onclick="document.getElementById('input-section').scrollIntoView({behavior: 'smooth'})">Calculate Now</button>
+    </header>
+
+    <main>
+        <section id="input-section" class="card fade-in" style="animation-delay: 0.2s;">
+            <div class="input-group">
+                <label>Date of Birth</label>
+                <div class="dob-dropdowns">
+                    <select id="dob-day" aria-label="Day">
+                        <option value="" disabled selected>Day</option>
+                    </select>
+                    <select id="dob-month" aria-label="Month">
+                        <option value="" disabled selected>Month</option>
+                    </select>
+                    <select id="dob-year" aria-label="Year">
+                        <option value="" disabled selected>Year</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="expectancy">Target Life Expectancy (Years)</label>
+                <input type="number" id="expectancy" value="80" min="1" max="120" placeholder="e.g. 80">
+            </div>
+            <button id="calc-btn" onclick="calculateLife()" style="margin-top: 1rem;">Reveal My Life Stats</button>
+        </section>
+
+        <section id="results-section" class="card hidden">
+            <h2 style="margin-bottom: 2rem;" class="text-gradient">Your Reality Stats</h2>
+            
+            <div class="results-grid">
+                <div class="stat-box"><div class="stat-val" id="val-years">0</div><div class="stat-label">Years</div></div>
+                <div class="stat-box"><div class="stat-val" id="val-months">0</div><div class="stat-label">Months</div></div>
+                <div class="stat-box"><div class="stat-val" id="val-days">0</div><div class="stat-label">Days</div></div>
+                <div class="stat-box"><div class="stat-val" id="val-hours">0</div><div class="stat-label">Hours</div></div>
+                <div class="stat-box"><div class="stat-val" id="val-mins">0</div><div class="stat-label">Minutes</div></div>
+                <div class="stat-box" style="border-color: var(--accent); box-shadow: 0 0 15px rgba(236, 72, 153, 0.15);">
+                    <div class="stat-val" id="val-secs">0</div><div class="stat-label" style="color:var(--accent)">Live Seconds</div>
+                </div>
+            </div>
+
+            <div class="highlight-grid">
+                <div class="stat-box zodiac-box">
+                    <div class="stat-label">Your Zodiac Sign</div>
+                    <div class="stat-val" id="val-zodiac" style="margin-top: 0.5rem;">-</div>
+                </div>
+                <div class="stat-box extra-stats">
+                    <div class="stat-label">Total Time Spent Sleeping</div>
+                    <div class="stat-val" id="val-sleep" style="margin-top: 0.5rem;">0 Y, 0 D</div>
+                    <p style="font-size:0.75rem; color:var(--text-muted); margin-top: 5px;">Assuming 8 hours/night</p>
+                </div>
+                <div class="stat-box extra-stats">
+                    <div class="stat-label">Total Breaths Taken</div>
+                    <div class="stat-val" id="val-breaths" style="margin-top: 0.5rem;">0</div>
+                    <p style="font-size:0.75rem; color:var(--text-muted); margin-top: 5px;">Avg 16 breaths/min</p>
+                </div>
+            </div>
+
+            <div class="highlight-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Approximate Heartbeats</div>
+                    <div class="stat-val" id="val-beats" style="margin-top:0.5rem">0</div>
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-top: 5px;">Based on avg 72 bpm</p>
+                </div>
+                <div class="stat-box progress-container">
+                    <svg class="progress-ring">
+                        <circle class="progress-bg" cx="70" cy="70" r="60"></circle>
+                        <circle class="progress-bar" id="life-ring" cx="70" cy="70" r="60" style="stroke-dasharray: 377; stroke-dashoffset: 377;"></circle>
+                    </svg>
+                    <div class="progress-text" id="val-life-pct">0%</div>
+                    <div class="progress-sub">Completed</div>
+                </div>
+            </div>
+
+            <div class="highlight-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Next Birthday In</div>
+                    <div class="stat-val" id="val-next-bday" style="margin-top:0.5rem">0 Days</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Total Weekends Lived</div>
+                    <div class="stat-val" id="val-weekends" style="margin-top:0.5rem">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Time Left If You Live To <span id="target-exp-label">80</span></div>
+                    <div class="stat-val" id="val-time-left" style="margin-top:0.5rem">0 Y, 0 D</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <button class="btn-outline" onclick="downloadStatsImage()">📸 Download My Life Stats</button>
+            </div>
+        </section>
+    </main>
+
+    <canvas id="exportCanvas" width="1080" height="1080" class="hidden"></canvas>
+
+    <footer>
+        <p>Disclaimer: This calculator provides approximate results for informational and entertainment purposes only. Every journey is unique!</p>
+        <p style="margin-top: 10px;">&copy; <span id="current-year"></span> Age Reality. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').innerText = new Date().getFullYear();
+
+        const daySelect = document.getElementById('dob-day');
+        const monthSelect = document.getElementById('dob-month');
+        const yearSelect = document.getElementById('dob-year');
+
+        for (let i = 1; i <= 31; i++) { daySelect.add(new Option(i, i)); }
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        months.forEach((month, index) => { monthSelect.add(new Option(month, index + 1)); });
+        const currentYear = new Date().getFullYear();
+        for (let i = currentYear; i >= 1900; i--) { yearSelect.add(new Option(i, i)); }
+
+        let liveInterval;
+        let globalStats = {}; 
+        let isAnimating = false;
+
+        function getZodiacSign(day, month) {
+            if((month == 1 && day <= 20) || (month == 12 && day >= 22)) return "Capricorn ♑";
+            if((month == 1 && day >= 21) || (month == 2 && day <= 18)) return "Aquarius ♒";
+            if((month == 2 && day >= 19) || (month == 3 && day <= 20)) return "Pisces ♓";
+            if((month == 3 && day >= 21) || (month == 4 && day <= 19)) return "Aries ♈";
+            if((month == 4 && day >= 20) || (month == 5 && day <= 20)) return "Taurus ♉";
+            if((month == 5 && day >= 21) || (month == 6 && day <= 20)) return "Gemini ♊";
+            if((month == 6 && day >= 21) || (month == 7 && day <= 22)) return "Cancer ♋";
+            if((month == 7 && day >= 23) || (month == 8 && day <= 22)) return "Leo ♌";
+            if((month == 8 && day >= 23) || (month == 9 && day <= 22)) return "Virgo ♍";
+            if((month == 9 && day >= 23) || (month == 10 && day <= 22)) return "Libra ♎";
+            if((month == 10 && day >= 23) || (month == 11 && day <= 21)) return "Scorpio ♏";
+            if((month == 11 && day >= 22) || (month == 12 && day <= 21)) return "Sagittarius ♐";
+            return "Unknown";
+        }
+
+        function animateValue(obj, start, end, duration) {
+            if (!obj) return;
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const easeOutQuart = 1 - Math.pow(1 - progress, 4); 
+                const current = Math.floor(easeOutQuart * (end - start) + start);
+                obj.innerText = current.toLocaleString();
+                if (progress < 1) window.requestAnimationFrame(step);
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        function getCalculatedStats(dob, expYears) {
+            const now = new Date();
+            const diffMs = now - dob;
+            if(diffMs < 0) return null; 
+
+            let years = now.getFullYear() - dob.getFullYear();
+            let months = now.getMonth() - dob.getMonth();
+            let days = now.getDate() - dob.getDate();
+            
+            if (days < 0) {
+                months--;
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) { years--; months += 12; }
+
+            const totalMonths = (years * 12) + months;
+            const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+            const totalMins = Math.floor(diffMs / (1000 * 60));
+            const totalSecs = Math.floor(diffMs / 1000);
+
+            const heartbeats = totalMins * 72;
+            const breaths = totalMins * 16;
+            const weekends = Math.floor(totalDays / 7) * 2;
+
+            const sleepDaysTotal = Math.floor(totalDays / 3);
+            const sleepYears = Math.floor(sleepDaysTotal / 365.25);
+            const sleepDays = Math.floor(sleepDaysTotal % 365.25);
+
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            let nextBday = new Date(today.getFullYear(), dob.getMonth(), dob.getDate());
+            if (nextBday < today) nextBday.setFullYear(today.getFullYear() + 1);
+            const bdayDays = Math.round((nextBday - today) / (1000 * 60 * 60 * 24));
+
+            const targetDate = new Date(dob);
+            targetDate.setFullYear(dob.getFullYear() + parseInt(expYears));
+            const targetMs = targetDate - dob;
+            
+            let pct = targetMs > 0 ? (diffMs / targetMs) * 100 : 100;
+            if(pct > 100) pct = 100;
+
+            const timeLeftMs = Math.max(0, targetDate - now);
+            const leftYears = Math.floor(timeLeftMs / (1000 * 60 * 60 * 24 * 365.25));
+            const leftDays = Math.floor((timeLeftMs % (1000 * 60 * 60 * 24 * 365.25)) / (1000 * 60 * 60 * 24));
+
+            const zodiac = getZodiacSign(dob.getDate(), dob.getMonth() + 1);
+
+            return {
+                years, totalMonths, totalDays, totalHours, totalMins, totalSecs,
+                heartbeats, breaths, weekends, bdayDays, leftYears, leftDays, pct, timeLeftMs, sleepYears, sleepDays, zodiac
+            };
+        }
+
+        function calculateLife() {
+            const dayInput = document.getElementById('dob-day').value;
+            const monthInput = document.getElementById('dob-month').value;
+            const yearInput = document.getElementById('dob-year').value;
+            const expInput = document.getElementById('expectancy').value || 80;
+            
+            if(!dayInput || !monthInput || !yearInput) return alert("Please select your complete Date of Birth.");
+
+            const dob = new Date(yearInput, monthInput - 1, dayInput);
+            const now = new Date();
+
+            if (dob.getDate() != dayInput) return alert("Invalid Date! Please select a valid day.");
+            if (dob > now) return alert("Date of Birth cannot be in the future!");
+
+            const calcBtn = document.getElementById('calc-btn');
+            calcBtn.disabled = true;
+            calcBtn.innerText = "Calculating Your Reality...";
+
+            const results = document.getElementById('results-section');
+            results.classList.remove('hidden');
+            results.classList.add('fade-in');
+            
+            setTimeout(() => results.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+
+            clearInterval(liveInterval);
+            isAnimating = true;
+
+            const s = getCalculatedStats(dob, expInput);
+            globalStats = s; 
+
+            animateValue(document.getElementById('val-years'), 0, s.years, 1000);
+            animateValue(document.getElementById('val-months'), 0, s.totalMonths, 1000);
+            animateValue(document.getElementById('val-days'), 0, s.totalDays, 1000);
+            animateValue(document.getElementById('val-hours'), 0, s.totalHours, 1200);
+            animateValue(document.getElementById('val-mins'), 0, s.totalMins, 1500);
+            animateValue(document.getElementById('val-beats'), 0, s.heartbeats, 2000);
+            animateValue(document.getElementById('val-breaths'), 0, s.breaths, 2000);
+            animateValue(document.getElementById('val-weekends'), 0, s.weekends, 1000);
+            animateValue(document.getElementById('val-secs'), 0, s.totalSecs, 1500);
+            
+            document.getElementById('val-zodiac').innerText = s.zodiac;
+            document.getElementById('val-sleep').innerText = `${s.sleepYears} Y, ${s.sleepDays} D`;
+            document.getElementById('val-next-bday').innerText = s.bdayDays + " Days";
+            document.getElementById('target-exp-label').innerText = expInput;
+            
+            if (s.timeLeftMs === 0) document.getElementById('val-time-left').innerText = "Target Reached!";
+            else document.getElementById('val-time-left').innerText = `${s.leftYears} Y, ${s.leftDays} D`;
+            
+            const ring = document.getElementById('life-ring');
+            const circumference = 2 * Math.PI * 60; // Adjusted for new radius of 60
+            const offset = circumference - (s.pct / 100) * circumference;
+            setTimeout(() => {
+                ring.style.strokeDasharray = circumference;
+                ring.style.strokeDashoffset = offset;
+                document.getElementById('val-life-pct').innerText = s.pct.toFixed(1) + '%';
+            }, 100);
+
+            setTimeout(() => { 
+                isAnimating = false; 
+                calcBtn.disabled = false;
+                calcBtn.innerText = "Reveal My Life Stats";
+            }, 2100);
+
+            liveInterval = setInterval(() => {
+                const liveS = getCalculatedStats(dob, expInput);
+                globalStats = liveS; 
+
+                if(!isAnimating) {
+                    document.getElementById('val-secs').innerText = liveS.totalSecs.toLocaleString();
+                    document.getElementById('val-mins').innerText = liveS.totalMins.toLocaleString();
+                    document.getElementById('val-hours').innerText = liveS.totalHours.toLocaleString();
+                    document.getElementById('val-beats').innerText = liveS.heartbeats.toLocaleString();
+                    document.getElementById('val-breaths').innerText = liveS.breaths.toLocaleString();
+                    document.getElementById('val-days').innerText = liveS.totalDays.toLocaleString();
+                    document.getElementById('val-months').innerText = liveS.totalMonths.toLocaleString();
+                    document.getElementById('val-years').innerText = liveS.years.toLocaleString();
+                }
+            }, 1000);
+        }
+
+        function downloadStatsImage() {
+            if(!globalStats.years && globalStats.years !== 0) return; 
+            const canvas = document.getElementById('exportCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+            grad.addColorStop(0, '#0f172a');
+            grad.addColorStop(1, '#1e1b4b');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1080, 1080);
+
+            ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(40, 40, 1000, 1000);
+
+            ctx.fillStyle = '#8b5cf6';
+            ctx.font = 'bold 65px "Segoe UI", Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('MY AGE REALITY STATS', 540, 140);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '30px "Segoe UI", Arial, sans-serif';
+            ctx.fillText('Living More Than Just Years', 540, 195);
+
+            ctx.beginPath();
+            ctx.moveTo(300, 240);
+            ctx.lineTo(780, 240);
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+            ctx.stroke();
+
+            function drawStat(label, value, x, y, valColor = '#f8fafc', labelColor = '#ec4899') {
+                ctx.fillStyle = valColor;
+                ctx.font = 'bold 55px "Segoe UI", Arial, sans-serif';
+                ctx.fillText(value, x, y);
+                
+                ctx.fillStyle = labelColor;
+                ctx.font = 'bold 22px "Segoe UI", Arial, sans-serif';
+                ctx.fillText(label.toUpperCase(), x, y + 35);
+            }
+
+            drawStat('Years', globalStats.years.toLocaleString(), 270, 350);
+            drawStat('Months', globalStats.totalMonths.toLocaleString(), 540, 350);
+            drawStat('Days', globalStats.totalDays.toLocaleString(), 810, 350);
+
+            drawStat('Hours', globalStats.totalHours.toLocaleString(), 270, 520);
+            drawStat('Minutes', globalStats.totalMins.toLocaleString(), 540, 520);
+            drawStat('Live Seconds', globalStats.totalSecs.toLocaleString(), 810, 520, '#a78bfa', '#8b5cf6');
+
+            drawStat('Heartbeats', globalStats.heartbeats.toLocaleString(), 350, 690, '#f8fafc', '#10b981');
+            drawStat('Breaths Taken', globalStats.breaths.toLocaleString(), 730, 690, '#f8fafc', '#10b981');
+
+            drawStat('Zodiac Sign', globalStats.zodiac, 350, 850, '#f59e0b', '#f59e0b');
+            drawStat('Weekends Lived', globalStats.weekends.toLocaleString(), 730, 850);
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 35px "Segoe UI", Arial, sans-serif';
+            ctx.fillText(`Life Journey: ${globalStats.pct.toFixed(1)}% Completed`, 540, 970);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.3)';
+            ctx.font = '18px "Segoe UI", Arial, sans-serif';
+            ctx.fillText('Generated via Age Reality Calculator', 540, 1020);
+
+            const link = document.createElement('a');
+            link.download = 'My-Age-Reality.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>
